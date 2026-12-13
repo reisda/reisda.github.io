@@ -544,13 +544,13 @@ img {
 .skills__photoshop{
   width: 100%;
 }
-.skills__premierpro{
+.skills__premierepro{
   width: 100%;
 }
 .skills__ilustrator{
   width: 90%;
 }
-.skills__afterefect{
+.skills__aftereffects{
   width: 90%;
 }
 .skills__onlinestreaming{
@@ -562,7 +562,7 @@ img {
 .skills__musicvideo{
   width: 90%;
 }
-.skills__sortfilm{
+.skills__shortfilm{
   width: 90%;
 }
 .skills__modeling{
@@ -1363,4 +1363,18 @@ transition: .4s;
     width: auto;
     height: 100%;
   }
+}
+/* Tombol kirim formulir kontak */
+button.button{
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+.contact__status{
+  margin-top: var(--mb-0-75);
+  font-size: var(--small-font-size);
+}
+.loader{
+  z-index: 1000;
 }

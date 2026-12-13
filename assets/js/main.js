@@ -131,12 +131,14 @@ function scrollActive(){
     sections.forEach(current =>{
         const sectionHeight = current.offsetHeight
         const sectionTop = current.offsetTop - 50;
-        sectionId = current.getAttribute('id')
+        const sectionId = current.getAttribute('id')
+        const navLink = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
+        if(!navLink) return
 
         if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
-            document.querySelector('.nav__menu a[href*=' + sectionId + ']').classList.add('active-link')
+            navLink.classList.add('active-link')
         }else{
-            document.querySelector('.nav__menu a[href*=' + sectionId + ']').classList.remove('active-link')
+            navLink.classList.remove('active-link')
         }
     })
 }
@@ -233,8 +235,17 @@ sr.reveal(`.project__data`,{delay:1600, origin:'left'})
 sr.reveal(`.testimonial`,{delay:800})
 sr.reveal(`.contact`,{delay:800})
 
+/* Animasi pembuka: hilang saat halaman siap, tidak menunggu video/gambar besar */
 var loader = document.querySelector(".loader")
-window.addEventListener("load", vanish);
+var loaderGone = false
 function vanish() {
+    if (loaderGone) return;
+    loaderGone = true;
     loader.classList.add("disppear");
 }
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function() { setTimeout(vanish, 800); });
+} else {
+    setTimeout(vanish, 800);
+}
+window.addEventListener("load", vanish);
